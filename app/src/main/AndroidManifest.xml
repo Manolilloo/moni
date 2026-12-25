@@ -80,8 +80,8 @@
              in each activity even though it is implied by targeting API 24+ -->
 
         <activity
-            android:name="app.mipc.InicioActivity"
-            android:theme="@style/MiPcInicio"
+            android:name="app.moni.InicioActivity"
+            android:theme="@style/MoniInicio"
             android:exported="true"
             android:launchMode="singleTask"
             android:configChanges="mcc|mnc|touchscreen|keyboard|keyboardHidden|navigation|screenLayout|fontScale|uiMode|orientation|screenSize|smallestScreenSize|layoutDirection">

@@ -1,4 +1,4 @@
-package app.mipc;
+package app.moni;
 
 /** Estado que sobrevive entre una sesión de vídeo y la pantalla de inicio. */
 public final class Sesion {

@@ -1,4 +1,4 @@
-package app.mipc;
+package app.moni;
 
 import com.limelight.preferences.PreferenceConfiguration;
 
@@ -9,7 +9,7 @@ public enum Calidad {
     MEDIA("Media", 1280, 720, 60, 8000),
     ALTA("Alta", 1920, 1080, 60, 20000);
 
-    public static final String EXTRA = "mipc.calidad";
+    public static final String EXTRA = "moni.calidad";
 
     /** Por debajo de este retraso el móvil está, casi seguro, en la misma red que el PC. */
     private static final int MS_RED_LOCAL = 20;

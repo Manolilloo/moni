@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="mipc_hueso">#ECE7DC</color>
-    <style name="MiPcInicio" parent="android:Theme.Material.NoActionBar">
+    <color name="moni_hueso">#ECE7DC</color>
+    <style name="MoniInicio" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@android:color/black</item>
-        <item name="android:colorAccent">@color/mipc_hueso</item>
+        <item name="android:colorAccent">@color/moni_hueso</item>
         <item name="android:forceDarkAllowed">false</item>
         <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>

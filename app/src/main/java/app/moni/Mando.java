@@ -1,4 +1,4 @@
-package app.mipc;
+package app.moni;
 
 import android.animation.ArgbEvaluator;
 import android.animation.ObjectAnimator;
@@ -34,7 +34,7 @@ import com.limelight.nvstream.jni.MoonBridge;
 
 import java.util.List;
 
-import static app.mipc.Estilo.*;
+import static app.moni.Estilo.*;
 
 /** Los botones de las franjas de los lados y todo lo que hacen. */
 public final class Mando {
@@ -150,19 +150,19 @@ public final class Mando {
         franjaPantallas.addView(zona(m2, 46, 30, Gravity.BOTTOM), new LinearLayout.LayoutParams(-1, dp(48)));
         franjaPantallas.addView(zona(m1, 66, 41, Gravity.TOP), new LinearLayout.LayoutParams(-1, dp(56)));
         franjaPantallas.addView(new View(juego), new LinearLayout.LayoutParams(1, 0, 1));
-        bEntero = boton(franjaPantallas, R.drawable.mipc_zoom_out_map, "Entero", 0, () -> quitarZoom(true));
-        boton(franjaPantallas, R.drawable.mipc_close, "Salir", 0, () -> terminar(Sesion.Fin.USUARIO, null));
+        bEntero = boton(franjaPantallas, R.drawable.moni_zoom_out_map, "Entero", 0, () -> quitarZoom(true));
+        boton(franjaPantallas, R.drawable.moni_close, "Salir", 0, () -> terminar(Sesion.Fin.USUARIO, null));
         bEntero.v.setAlpha(0);
         bEntero.v.setVisibility(View.INVISIBLE);
 
         // --- Franja de los botones ---
         franjaBotones = franja();
-        bEscribir = boton(franjaBotones, R.drawable.mipc_edit, "Escribir", GRIS, this::escribir);
-        bTeclas = boton(franjaBotones, R.drawable.mipc_keyboard, "Teclas", 0, this::teclas);
+        bEscribir = boton(franjaBotones, R.drawable.moni_edit, "Escribir", GRIS, this::escribir);
+        bTeclas = boton(franjaBotones, R.drawable.moni_keyboard, "Teclas", 0, this::teclas);
         boolean raton = ajustes.raton();
-        bTactil = boton(franjaBotones, raton ? R.drawable.mipc_mouse : R.drawable.mipc_touch_app,
+        bTactil = boton(franjaBotones, raton ? R.drawable.moni_mouse : R.drawable.moni_touch_app,
                 raton ? "Ratón" : "Tocar", 0, this::tactil);
-        bCalidad = boton(franjaBotones, R.drawable.mipc_high_quality, "Calidad", 0, this::calidad);
+        bCalidad = boton(franjaBotones, R.drawable.moni_high_quality, "Calidad", 0, this::calidad);
         franjaBotones.addView(new View(juego), new LinearLayout.LayoutParams(1, 0, 1));
         LinearLayout red = new LinearLayout(juego);
         red.setGravity(Gravity.CENTER);
@@ -206,10 +206,10 @@ public final class Mando {
             return false;
         });
         barra.addView(campo, new LinearLayout.LayoutParams(0, dp(48), 1));
-        accion(R.drawable.mipc_backspace, "Borrar en el PC", null, false, () -> teclas.combo(Teclas.RETROCESO));
+        accion(R.drawable.moni_backspace, "Borrar en el PC", null, false, () -> teclas.combo(Teclas.RETROCESO));
         accion(0, "Poner", "Poner", false, () -> mandar(false));
-        accion(R.drawable.mipc_keyboard_return, "Poner e Intro", "Intro", true, () -> mandar(true));
-        accion(R.drawable.mipc_keyboard_hide, "Dejar de escribir", null, false, this::dejarDeEscribir);
+        accion(R.drawable.moni_keyboard_return, "Poner e Intro", "Intro", true, () -> mandar(true));
+        accion(R.drawable.moni_keyboard_hide, "Dejar de escribir", null, false, this::dejarDeEscribir);
         barra.setVisibility(View.GONE);
 
         todo.addView(franjaPantallas);
@@ -567,18 +567,18 @@ public final class Mando {
             return;
         }
         Object[][] t = {
-                {R.drawable.mipc_content_copy, "Copiar", new int[]{Teclas.CTRL, 'C'}},
-                {R.drawable.mipc_content_paste, "Pegar", new int[]{Teclas.CTRL, 'V'}},
-                {R.drawable.mipc_undo, "Deshacer", new int[]{Teclas.CTRL, 'Z'}},
-                {R.drawable.mipc_select_all, "Todo", new int[]{Teclas.CTRL, 'A'}},
-                {R.drawable.mipc_backspace, "Borrar", new int[]{Teclas.RETROCESO}},
-                {R.drawable.mipc_keyboard_return, "Intro", new int[]{Teclas.INTRO}},
-                {R.drawable.mipc_arrow_back, "Escape", new int[]{Teclas.ESC}},
-                {R.drawable.mipc_grid_view, "Inicio", new int[]{Teclas.WIN}},
-                {R.drawable.mipc_select_window, "Ventana", new int[]{Teclas.ALT, Teclas.TAB}},
-                {R.drawable.mipc_desktop_windows, "Escritorio", new int[]{Teclas.WIN, 'D'}},
-                {R.drawable.mipc_browse_activity, "Tareas", new int[]{Teclas.CTRL, Teclas.MAYUS, Teclas.ESC}},
-                {R.drawable.mipc_tab_close, "Cerrar", new int[]{Teclas.ALT, Teclas.F1 + 3}},
+                {R.drawable.moni_content_copy, "Copiar", new int[]{Teclas.CTRL, 'C'}},
+                {R.drawable.moni_content_paste, "Pegar", new int[]{Teclas.CTRL, 'V'}},
+                {R.drawable.moni_undo, "Deshacer", new int[]{Teclas.CTRL, 'Z'}},
+                {R.drawable.moni_select_all, "Todo", new int[]{Teclas.CTRL, 'A'}},
+                {R.drawable.moni_backspace, "Borrar", new int[]{Teclas.RETROCESO}},
+                {R.drawable.moni_keyboard_return, "Intro", new int[]{Teclas.INTRO}},
+                {R.drawable.moni_arrow_back, "Escape", new int[]{Teclas.ESC}},
+                {R.drawable.moni_grid_view, "Inicio", new int[]{Teclas.WIN}},
+                {R.drawable.moni_select_window, "Ventana", new int[]{Teclas.ALT, Teclas.TAB}},
+                {R.drawable.moni_desktop_windows, "Escritorio", new int[]{Teclas.WIN, 'D'}},
+                {R.drawable.moni_browse_activity, "Tareas", new int[]{Teclas.CTRL, Teclas.MAYUS, Teclas.ESC}},
+                {R.drawable.moni_tab_close, "Cerrar", new int[]{Teclas.ALT, Teclas.F1 + 3}},
         };
         LinearLayout col = new LinearLayout(juego);
         col.setOrientation(LinearLayout.VERTICAL);
@@ -654,7 +654,7 @@ public final class Mando {
         boolean raton = !ajustes.raton();
         ajustes.raton(raton);
         juego.modoTactil(raton);
-        bTactil.v.cambiar(raton ? R.drawable.mipc_mouse : R.drawable.mipc_touch_app, raton ? "Ratón" : "Tocar");
+        bTactil.v.cambiar(raton ? R.drawable.moni_mouse : R.drawable.moni_touch_app, raton ? "Ratón" : "Tocar");
     }
 
     private void quitarZoom(boolean suave) {

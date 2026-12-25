@@ -1,10 +1,10 @@
 package com.limelight;
 
 
-import app.mipc.Ajustes;
-import app.mipc.Calidad;
-import app.mipc.Mando;
-import app.mipc.Sesion;
+import app.moni.Ajustes;
+import app.moni.Calidad;
+import app.moni.Mando;
+import app.moni.Sesion;
 
 import com.limelight.binding.PlatformBinding;
 import com.limelight.binding.audio.AndroidAudioRenderer;

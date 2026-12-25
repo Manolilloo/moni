@@ -1,4 +1,4 @@
-package app.mipc;
+package app.moni;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -21,13 +21,13 @@ import java.util.function.Consumer;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import static app.mipc.Estilo.*;
+import static app.moni.Estilo.*;
 
 /** La primera vez: del «no sé qué es esto» a estar conectado, paso a paso. */
 @SuppressLint("ViewConstructor")
 final class Guia extends ScrollView {
     static final String TAILSCALE = "com.tailscale.ipn";
-    private static final String WEB = "https://github.com/Manolilloo/mi-pc/blob/main/docs/GUIA.md";
+    private static final String WEB = "https://github.com/Manolilloo/moni/blob/main/docs/GUIA.md";
     private static final Pattern IP = Pattern.compile("(?<![\\d.])100(?:\\.\\d{1,3}){3}(?![\\d.])");
     private static final int PASOS = 3;
 
@@ -126,7 +126,7 @@ final class Guia extends ScrollView {
                 refrescar();
                 break;
             default:
-                titulo("Busca tu ordenador", "Mi PC necesita saber cuál es el tuyo.");
+                titulo("Busca tu ordenador", "Moni necesita saber cuál es el tuyo.");
                 linea(1, "Abre Tailscale y toca el nombre de tu ordenador.");
                 linea(2, "Copia el número que empieza por 100.");
                 linea(3, "Vuelve y pulsa «Pegar».");
@@ -181,7 +181,7 @@ final class Guia extends ScrollView {
 
     private void enviar() {
         Intent i = new Intent(Intent.ACTION_SEND).setType("text/plain")
-                .putExtra(Intent.EXTRA_SUBJECT, "Preparar mi ordenador para Mi PC")
+                .putExtra(Intent.EXTRA_SUBJECT, "Preparar mi ordenador para Moni")
                 .putExtra(Intent.EXTRA_TEXT, "Abre esto en tu ordenador: " + WEB);
         a.startActivity(Intent.createChooser(i, "Enviarme la guía"));
     }

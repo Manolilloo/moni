@@ -1,4 +1,4 @@
-package app.mipc;
+package app.moni;
 
 import com.limelight.nvstream.NvConnection;
 import com.limelight.nvstream.input.KeyboardPacket;

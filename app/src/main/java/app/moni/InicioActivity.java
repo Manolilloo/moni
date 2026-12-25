@@ -1,4 +1,4 @@
-package app.mipc;
+package app.moni;
 
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
@@ -27,7 +27,7 @@ import android.widget.TextView;
 
 import com.limelight.nvstream.http.ComputerDetails;
 
-import static app.mipc.Estilo.*;
+import static app.moni.Estilo.*;
 
 /** Se abre, conecta sola y solo enseña algo cuando hace falta el usuario. */
 public class InicioActivity extends Activity implements Conector.Pin {

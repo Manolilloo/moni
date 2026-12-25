@@ -1,4 +1,4 @@
-package app.mipc;
+package app.moni;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -18,11 +18,11 @@ public final class Ajustes {
     private final SharedPreferences p;
 
     public Ajustes(Context c) {
-        p = c.getSharedPreferences("mipc", Context.MODE_PRIVATE);
+        p = c.getSharedPreferences("moni", Context.MODE_PRIVATE);
     }
 
     public String direccion() {
-        return p.getString("direccion", BuildConfig.MIPC_PC);
+        return p.getString("direccion", BuildConfig.MONI_PC);
     }
 
     /** Cambiar de PC invalida el emparejado anterior. */
@@ -70,7 +70,7 @@ public final class Ajustes {
     }
 
     public String nombre() {
-        return p.getString("nombre", "Mi PC");
+        return p.getString("nombre", "Moni");
     }
 
     /** Windows da el nombre en mayúsculas; se lee mejor en normal. */

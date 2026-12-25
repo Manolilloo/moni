@@ -1,4 +1,4 @@
-package app.mipc;
+package app.moni;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
@@ -40,7 +40,7 @@ public class LogicaTest {
     public void direcciones() {
         assertEquals(47989, Ajustes.leer(" 100.64.0.1 ").port);
         assertEquals("100.64.0.1", Ajustes.leer("100.64.0.1").address);
-        assertEquals(48989, Ajustes.leer("mipc:48989").port);
+        assertEquals(48989, Ajustes.leer("moni:48989").port);
         assertNull(Ajustes.leer(""));
         assertNull(Ajustes.leer(null));
         assertNull(Ajustes.leer("http://x"));

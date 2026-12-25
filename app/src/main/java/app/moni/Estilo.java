@@ -1,4 +1,4 @@
-package app.mipc;
+package app.moni;
 
 import android.animation.ArgbEvaluator;
 import android.animation.ValueAnimator;
@@ -203,7 +203,7 @@ final class Estilo {
         f.addView(tx, new LinearLayout.LayoutParams(0, -2, 1));
         if (si) {
             ImageView v = new ImageView(c);
-            v.setImageResource(R.drawable.mipc_check);
+            v.setImageResource(R.drawable.moni_check);
             v.setImageTintList(ColorStateList.valueOf(TINTA));
             f.addView(v, dp(c, 24), dp(c, 24));
         }

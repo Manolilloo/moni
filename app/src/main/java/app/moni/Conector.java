@@ -1,4 +1,4 @@
-package app.mipc;
+package app.moni;
 
 import android.content.Context;
 import android.content.Intent;
@@ -145,7 +145,7 @@ final class Conector {
     }
 
     private X509Certificate emparejar(NvHTTP http, String info, String id, Pin pin) throws Exception {
-        http.startPairingAs(id, "Mi PC - " + Build.MODEL);
+        http.startPairingAs(id, "Moni - " + Build.MODEL);
         String n = PairingManager.generatePinString();
         pin.mostrar(n);
         PairingManager pm = http.getPairingManager();

@@ -4,7 +4,7 @@ No hace falta saber de informática. Se hace **una sola vez**; después, abres l
 
 **Necesitas** un ordenador con Windows 10 u 11 y un móvil con Android 11 o posterior. Todo es gratis.
 
-> Mi PC no funciona sola: usa dos programas en el ordenador.
+> Moni no funciona sola: usa dos programas en el ordenador.
 > **Sunshine** envía la imagen de tu pantalla. **Tailscale** crea un camino privado hasta tu móvil.
 
 ## 1. En el ordenador: instala los dos programas
@@ -43,11 +43,11 @@ Descarga e instala los dos desde sus páginas oficiales:
 
 Deja esa página abierta, porque la usarás en el paso 4.
 
-## 3. En el móvil: instala Mi PC
+## 3. En el móvil: instala Moni
 
 1. Abre esta página en el móvil y descarga la app:
 
-   **[⬇ Descargar Mi PC](https://github.com/Manolilloo/mi-pc/releases/latest/download/Mi-PC.apk)**
+   **[⬇ Descargar Moni](https://github.com/Manolilloo/moni/releases/latest/download/Moni.apk)**
 
 2. Abre el archivo descargado. Android te pedirá permiso para instalar apps desde el navegador: acéptalo.
 3. Puede avisarte de que no conoce la app. Pasa porque no está en Play Store.
@@ -58,10 +58,10 @@ Deja esa página abierta, porque la usarás en el paso 4.
 
 1. **Prepara tu ordenador.** Ya lo has hecho. Pulsa **Ya está, siguiente**.
 2. **Conecta este móvil.** Instala Tailscale, entra con **la misma cuenta** que en el ordenador y acepta el permiso de VPN.
-3. **Busca tu ordenador.** En Tailscale, toca el nombre de tu ordenador y copia el número que empieza por `100.` Vuelve a Mi PC, pulsa **Pegar** y después **Conectar**.
+3. **Busca tu ordenador.** En Tailscale, toca el nombre de tu ordenador y copia el número que empieza por `100.` Vuelve a Moni, pulsa **Pegar** y después **Conectar**.
 4. **Escribe el PIN.** El móvil te enseña cuatro cifras. En la página de Sunshine del ordenador, entra en **PIN**, escríbelas, pon el nombre que quieras y envíalo.
 
-**Listo.** Verás tu ordenador en el móvil. Desde ahora solo tienes que abrir Mi PC.
+**Listo.** Verás tu ordenador en el móvil. Desde ahora solo tienes que abrir Moni.
 
 ## Cómo se usa
 
@@ -87,9 +87,9 @@ Deja esa página abierta, porque la usarás en el paso 4.
 | **Va a tirones** | Usa el wifi de 5 GHz o acércate al router. También puedes bajar la **Calidad**. |
 | **Fuera de casa no conecta** | El ordenador no puede estar suspendido. Cámbialo en Configuración → Sistema → Inicio/apagado. |
 
-¿Sigue sin ir? [Cuéntalo aquí](https://github.com/Manolilloo/mi-pc/issues/new) con el mensaje exacto que te sale. No publiques tu contraseña ni tu dirección.
+¿Sigue sin ir? [Cuéntalo aquí](https://github.com/Manolilloo/moni/issues/new) con el mensaje exacto que te sale. No publiques tu contraseña ni tu dirección.
 
 ## Cómo quitarlo todo
 
-- **En el móvil:** desinstala Mi PC y Tailscale.
+- **En el móvil:** desinstala Moni y Tailscale.
 - **En el ordenador:** en Configuración → Aplicaciones, desinstala Sunshine y Tailscale.
