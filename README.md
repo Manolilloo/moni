@@ -1,35 +1,96 @@
-# Moonlight Android
+<p align="center">
+  <img src="docs/portada.webp" alt="Mi PC: tu ordenador y sus dos pantallas, en el móvil" width="100%">
+</p>
 
-[![AppVeyor Build Status](https://ci.appveyor.com/api/projects/status/232a8tadrrn8jv0k/branch/master?svg=true)](https://ci.appveyor.com/project/cgutman/moonlight-android/branch/master)
-[![Translation Status](https://hosted.weblate.org/widgets/moonlight/-/moonlight-android/svg-badge.svg)](https://hosted.weblate.org/projects/moonlight/moonlight-android/)
+<p align="center">
+  <img src="https://img.shields.io/badge/Android-11%2B-ECE7DC?style=flat-square&labelColor=0B0B0A&logo=android&logoColor=ECE7DC" alt="Android 11 o posterior">
+  <img src="https://img.shields.io/badge/imagen-1080p%20a%2060%20FPS-FF5A36?style=flat-square&labelColor=0B0B0A" alt="Hasta 1080p a 60 FPS">
+  <img src="https://img.shields.io/badge/motor-Moonlight%2012.2-ECE7DC?style=flat-square&labelColor=0B0B0A" alt="Motor de Moonlight 12.2">
+  <a href="LICENSE.txt"><img src="https://img.shields.io/badge/licencia-GPL--3.0-ECE7DC?style=flat-square&labelColor=0B0B0A" alt="Licencia GPL-3.0"></a>
+</p>
 
-[Moonlight for Android](https://moonlight-stream.org) is an open source client for NVIDIA GameStream and [Sunshine](https://github.com/LizardByte/Sunshine).
+**Abres la app y ya estás dentro de tu ordenador.** Mi PC enciende Tailscale si hace falta, elige la calidad según tu red y te enseña la pantalla. Un toque cambia de monitor.
 
-Moonlight for Android will allow you to stream your full collection of games from your Windows PC to your Android device,
-whether in your own home or over the internet.
+<p align="center">
+  <img src="docs/demo.webp" alt="La app cambia de la pantalla 1 a la 2, vuelve y abre el panel de teclas" width="92%">
+</p>
 
-Moonlight also has a [PC client](https://github.com/moonlight-stream/moonlight-qt) and [iOS/tvOS client](https://github.com/moonlight-stream/moonlight-ios).
+## Qué puedes hacer
 
-You can follow development on our [Discord server](https://moonlight-stream.org/discord) and help translate Moonlight into your language on [Weblate](https://hosted.weblate.org/projects/moonlight/moonlight-android/).
+<img src="docs/vistas.webp" alt="Pantalla de inicio, panel de teclas y barra para escribir" width="100%">
 
-## Downloads
-* [Google Play Store](https://play.google.com/store/apps/details?id=com.limelight)
-* [Amazon App Store](https://www.amazon.com/gp/product/B00JK4MFN2)
-* [F-Droid](https://f-droid.org/packages/com.limelight)
-* [APK](https://github.com/moonlight-stream/moonlight-android/releases)
+| | |
+|:--|:--|
+| **Ver las dos pantallas** | Están colocadas como en la mesa, una encima de la otra. Toca la que quieras. |
+| **Tocar o mover el ratón** | Pulsa directamente donde quieres hacer clic, o usa el móvil como panel táctil. |
+| **Escribir de verdad** | Usas tu teclado de siempre, con tildes, ñ y sugerencias. Lo escrito aparece en el PC. |
+| **12 atajos a mano** | Copiar, pegar, deshacer, menú Inicio, cambiar de ventana, Administrador de tareas y más. |
+| **Ampliar con dos dedos** | Acércate a lo que quieras leer. **Entero** vuelve a la vista completa. |
+| **Olvidarte de la red** | La calidad baja sola si la conexión empeora, y la app se reconecta si se corta. |
 
-## Building
-* Install Android Studio and the Android NDK
-* Run ‘git submodule update --init --recursive’ from within moonlight-android/
-* In moonlight-android/, create a file called ‘local.properties’. Add an ‘ndk.dir=’ property to the local.properties file and set it equal to your NDK directory.
-* Build the APK using Android Studio or gradle
+## Cómo funciona
 
-## Authors
+<img src="docs/esquema.webp" alt="El móvil se comunica con Sunshine, en el ordenador, a través de Tailscale" width="100%">
 
-* [Cameron Gutman](https://github.com/cgutman)  
-* [Diego Waxemberg](https://github.com/dwaxemberg)  
-* [Aaron Neyer](https://github.com/Aaronneyer)  
-* [Andrew Hennessy](https://github.com/yetanothername)
+[Sunshine](https://github.com/LizardByte/Sunshine) captura la pantalla en el ordenador. [Tailscale](https://tailscale.com) une los dos aparatos por una red privada, también fuera de casa y sin abrir puertos del router. Mi PC recibe la imagen con el motor de [Moonlight](https://github.com/moonlight-stream/moonlight-android), que va dentro de la app.
 
-Moonlight is the work of students at [Case Western](http://case.edu) and was
-started as a project at [MHacks](http://mhacks.org).
+## Instalación
+
+**En el ordenador (Windows)**
+
+1. Instala [Sunshine](https://github.com/LizardByte/Sunshine/releases) y crea tu usuario en `https://localhost:47990`.
+2. Instala [Tailscale](https://tailscale.com/download) e inicia sesión.
+
+**En el móvil**
+
+1. Instala Tailscale con la misma cuenta y acepta el permiso de VPN la primera vez.
+2. Compila e instala Mi PC, como se explica abajo.
+3. Escribe la dirección de Tailscale de tu ordenador. La app te dará un PIN: ponlo en la pestaña **PIN** de Sunshine.
+
+Solo se hace una vez. Después, basta con abrir la app.
+
+> [!IMPORTANT]
+> Quien pueda entrar en Sunshine controla tu ordenador. Usa una contraseña larga y no abras sus puertos en el router.
+
+### Compilar
+
+Necesitas Android Studio, el SDK 37 y el NDK `28.2.13676358`.
+
+```bash
+git clone --recursive https://github.com/Manolilloo/mi-pc.git
+cd mi-pc
+./gradlew assembleNonRootRelease
+```
+
+El APK queda en `app/build/outputs/apk/nonRoot/release/`. Se firma con la clave de pruebas de tu equipo, pensada para uso personal.
+
+Si quieres que la dirección venga ya puesta, añade `mipc.pc=tu-direccion` a `local.properties`. Ese archivo no se sube a git.
+
+## Calidad
+
+En **Automática**, la app mide la red y elige. También puedes fijar una.
+
+| Modo | Imagen | Datos |
+|:--|:--|--:|
+| **Alta** | 1080p a 60 FPS | 20 Mb/s |
+| **Media** | 720p a 60 FPS | 8 Mb/s |
+| **Ahorro** | 720p a 30 FPS | 4 Mb/s |
+| **Mínima** | 720p a 30 FPS | 2 Mb/s |
+
+## Bueno saberlo
+
+- Está hecha para **Windows con dos pantallas**, la 2 colocada encima de la 1.
+- El ordenador tiene que estar encendido: la app no lo despierta.
+- Se ha probado con Tailscale y un solo modelo de móvil.
+- El wifi de 5 GHz se nota mucho frente al de 2,4 GHz.
+- Las imágenes son capturas de la app real con un escritorio de ejemplo. La animación está montada con ellas.
+
+## El código
+
+Lo propio está en [`app/src/main/java/app/mipc`](app/src/main/java/app/mipc). El resto es Moonlight Android 12.2, con su historial completo y pequeños cambios en `Game`, `NvConnection`, `NvHTTP`, `MoonBridge` y `simplejni.c`.
+
+## Créditos y licencia
+
+Mi PC existe gracias al trabajo de [Cameron Gutman y el equipo de Moonlight](https://github.com/moonlight-stream/moonlight-android) y al de [LizardByte](https://github.com/LizardByte/Sunshine) con Sunshine. Es un proyecto personal, sin relación oficial con ellos ni con Tailscale.
+
+Se publica bajo la [GPL-3.0](LICENSE.txt), la misma licencia que Moonlight. Usa la letra [Archivo](docs/licencias/Archivo-OFL.txt) (OFL) y los [Material Symbols](docs/licencias/Material-Symbols-Apache-2.0.txt) de Google (Apache 2.0).
