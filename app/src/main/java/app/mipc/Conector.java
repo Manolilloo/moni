@@ -72,6 +72,11 @@ final class Conector {
         }
 
         int ms = medir(pc);
+        if (ms < 0 && red(ctx) != null && ajustes.certificado() == null) {
+            // La primera vez lo normal es que falte algo: mejor decirlo ya que reintentar
+            throw new Fallo("No encuentro tu ordenador. Comprueba que está encendido, que Tailscale está conectado"
+                    + " en los dos y que el número es correcto.", false);
+        }
         if (ms < 0) {
             throw new Fallo(red(ctx) == null
                     ? "Este móvil no tiene internet ahora mismo."

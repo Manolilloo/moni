@@ -80,6 +80,15 @@ public final class Ajustes {
         }
     }
 
+    /** Por dónde va la guía del principio: ir a instalar Tailscale no debe hacer empezar de nuevo. */
+    public int paso() {
+        return p.getInt("paso", 0);
+    }
+
+    public void paso(int n) {
+        p.edit().putInt("paso", n).apply();
+    }
+
     /** null = automática. */
     public Calidad calidad() {
         return Calidad.porNombre(p.getString("calidad", null), null);

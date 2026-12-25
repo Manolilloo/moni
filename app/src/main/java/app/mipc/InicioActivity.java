@@ -34,7 +34,7 @@ public class InicioActivity extends Activity implements Conector.Pin {
     private static final int REINTENTOS = 5;
     /** Sunshine da 5 minutos por PIN: media hora en total. */
     private static final int RENOVACIONES_PIN = 5;
-    private static final String TAILSCALE = "com.tailscale.ipn";
+    private static final String TAILSCALE = Guia.TAILSCALE;
     /** Orden pública de Tailscale para que otras apps lo enciendan sin abrir su ventana. */
     private static final String TAILSCALE_ENCENDER = "com.tailscale.ipn.CONNECT_VPN";
     private static final long MS_ENCENDER = 12000, MS_ENTRE_PETICIONES = 30000;
@@ -47,6 +47,7 @@ public class InicioActivity extends Activity implements Conector.Pin {
     private View punto, velo, hoja;
     private PantallasView pantallas;
     private EditText direccion;
+    private Guia guia;
     /** Descarta las respuestas de intentos ya abandonados. */
     private int turno;
     private boolean visible;
@@ -112,15 +113,7 @@ public class InicioActivity extends Activity implements Conector.Pin {
         formulario = vertical();
         TextView et = texto(this, "Dirección de tu PC en Tailscale", 15, 600, HUESO);
         formulario.addView(et);
-        direccion = new EditText(this);
-        direccion.setHint("100.x.y.z");
-        direccion.setHintTextColor(0xFFA8A296);
-        direccion.setTextColor(HUESO);
-        direccion.setTextSize(18);
-        direccion.setTypeface(letra(this, 500));
-        direccion.setBackground(caja(this, GRIS, 14));
-        direccion.setPadding(dp(16), 0, dp(16), 0);
-        direccion.setSingleLine();
+        direccion = campo(this, "100.x.y.z");
         direccion.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
         direccion.setImeOptions(EditorInfo.IME_ACTION_DONE | EditorInfo.IME_FLAG_NO_EXTRACT_UI);
         direccion.setText(ajustes.direccion());
@@ -132,6 +125,7 @@ public class InicioActivity extends Activity implements Conector.Pin {
         pd.topMargin = pd.bottomMargin = dp(10);
         formulario.addView(direccion, pd);
         formulario.addView(ancho(this, "Guardar y conectar", true, this::guardar), new LinearLayout.LayoutParams(-1, dp(60)));
+        formulario.addView(enlace("¿Dónde la encuentro?", Gravity.CENTER, () -> verGuia(2)), new LinearLayout.LayoutParams(-1, dp(48)));
         acciones.addView(formulario);
 
         conectar = grande("Conectar", true, this::deCero);
@@ -164,6 +158,9 @@ public class InicioActivity extends Activity implements Conector.Pin {
             android.graphics.Insets s = i.getInsets(WindowInsets.Type.systemBars()
                     | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
             columna.setPadding(dp(22) + s.left, dp(16) + s.top, dp(22) + s.right, dp(12) + s.bottom);
+            if (guia != null) {
+                guia.setPadding(columna.getPaddingLeft(), columna.getPaddingTop(), columna.getPaddingRight(), columna.getPaddingBottom());
+            }
             return i;
         });
         setContentView(todo);
@@ -300,6 +297,14 @@ public class InicioActivity extends Activity implements Conector.Pin {
     public void onBackPressed() {
         if (hoja != null) {
             cerrarHoja();
+        } else if (guia != null) {
+            if (!guia.atras()) {
+                if (Ajustes.leer(ajustes.direccion()) == null) {
+                    super.onBackPressed();
+                } else {
+                    cerrarGuia();
+                }
+            }
         } else if (formulario.getVisibility() == View.VISIBLE && Ajustes.leer(ajustes.direccion()) != null) {
             verFormulario(false);
         } else {
@@ -332,7 +337,15 @@ public class InicioActivity extends Activity implements Conector.Pin {
         Sesion.fin = Sesion.Fin.NINGUNO;
         if (Ajustes.leer(ajustes.direccion()) == null) {
             parado(null);
-            verFormulario(true);
+            if (guia == null) {
+                verGuia(ajustes.paso());
+            }
+            guia.refrescar();
+            return;
+        }
+        if (guia != null) {
+            // Ha ido a Tailscale a buscar la dirección: no conectar con la de antes
+            guia.refrescar();
             return;
         }
         // Si solo es una reconexión, no girar el móvil a medio camino
@@ -374,6 +387,23 @@ public class InicioActivity extends Activity implements Conector.Pin {
     protected void onDestroy() {
         turno++;
         super.onDestroy();
+    }
+
+    private void verGuia(int paso) {
+        getSystemService(InputMethodManager.class).hideSoftInputFromWindow(direccion.getWindowToken(), 0);
+        guia = new Guia(this, ajustes, paso, d -> {
+            cerrarGuia();
+            direccion.setText(d);
+            guardar();
+        });
+        todo.addView(guia, new FrameLayout.LayoutParams(-1, -1));
+        todo.requestApplyInsets();
+    }
+
+    private void cerrarGuia() {
+        getSystemService(InputMethodManager.class).hideSoftInputFromWindow(guia.getWindowToken(), 0);
+        todo.removeView(guia);
+        guia = null;
     }
 
     private void guardar() {
@@ -505,7 +535,7 @@ public class InicioActivity extends Activity implements Conector.Pin {
         pantallas.setVisibility(View.GONE);
         pin.setVisibility(View.VISIBLE);
         pin.setText(n);
-        mensaje.setText("Solo hay que hacerlo una vez.\nEn tu PC, abre Sunshine, entra en PIN y escribe este número.");
+        mensaje.setText("Escribe este número en tu ordenador:\n1. Abre https://localhost:47990\n2. Entra en PIN\n3. Escríbelo, pon un nombre y envíalo\n\nSolo se hace una vez.");
     }
 
     private void poner(int color, String s) {

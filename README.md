@@ -9,6 +9,12 @@
   <a href="LICENSE.txt"><img src="https://img.shields.io/badge/licencia-GPL--3.0-ECE7DC?style=flat-square&labelColor=0B0B0A" alt="Licencia GPL-3.0"></a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/Manolilloo/mi-pc/releases/latest/download/Mi-PC.apk"><img src="https://img.shields.io/badge/Descargar%20para%20Android-FF5A36?style=for-the-badge&logo=android&logoColor=0B0B0A" alt="Descargar para Android" height="44"></a>
+  &nbsp;
+  <a href="docs/GUIA.md"><img src="https://img.shields.io/badge/Gu%C3%ADa%20paso%20a%20paso-0B0B0A?style=for-the-badge" alt="Guía paso a paso" height="44"></a>
+</p>
+
 **Abres la app y ya estás dentro de tu ordenador.** Mi PC enciende Tailscale si hace falta, elige la calidad según tu red y te enseña la pantalla. Un toque cambia de monitor.
 
 <p align="center">
@@ -34,27 +40,22 @@
 
 [Sunshine](https://github.com/LizardByte/Sunshine) captura la pantalla en el ordenador. [Tailscale](https://tailscale.com) une los dos aparatos por una red privada, también fuera de casa y sin abrir puertos del router. Mi PC recibe la imagen con el motor de [Moonlight](https://github.com/moonlight-stream/moonlight-android), que va dentro de la app.
 
-## Instalación
+## Empezar
 
-**En el ordenador (Windows)**
+**[Sigue la guía paso a paso](docs/GUIA.md)**, pensada para quien no ha hecho nada parecido. En resumen:
 
-1. Instala [Sunshine](https://github.com/LizardByte/Sunshine/releases) y crea tu usuario en `https://localhost:47990`.
-2. Instala [Tailscale](https://tailscale.com/download) e inicia sesión.
-
-**En el móvil**
-
-1. Instala Tailscale con la misma cuenta y acepta el permiso de VPN la primera vez.
-2. Compila e instala Mi PC, como se explica abajo.
-3. Escribe la dirección de Tailscale de tu ordenador. La app te dará un PIN: ponlo en la pestaña **PIN** de Sunshine.
+1. **En el ordenador**, instala Sunshine y Tailscale. Es una línea para copiar y pegar.
+2. **En el móvil**, [descarga Mi PC](https://github.com/Manolilloo/mi-pc/releases/latest/download/Mi-PC.apk) y ábrela.
+3. **La app te lleva de la mano** hasta que veas tu ordenador.
 
 Solo se hace una vez. Después, basta con abrir la app.
 
 > [!IMPORTANT]
 > Quien pueda entrar en Sunshine controla tu ordenador. Usa una contraseña larga y no abras sus puertos en el router.
 
-### Compilar
+### Compilarla tú
 
-Necesitas Android Studio, el SDK 37 y el NDK `28.2.13676358`.
+Solo si quieres tocar el código. Necesitas Android Studio, el SDK 37 y el NDK `28.2.13676358`.
 
 ```bash
 git clone --recursive https://github.com/Manolilloo/mi-pc.git

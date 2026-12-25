@@ -15,6 +15,7 @@ import android.view.animation.Interpolator;
 import android.view.animation.PathInterpolator;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.EditText;
 import android.widget.TextView;
 
 import com.limelight.R;
@@ -68,6 +69,19 @@ final class Estilo {
         float escala = Math.min(1.15f, t.getResources().getConfiguration().fontScale);
         t.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, tam * escala);
         t.setSingleLine();
+    }
+
+    static EditText campo(Context c, String pista) {
+        EditText e = new EditText(c);
+        e.setHint(pista);
+        e.setHintTextColor(0xFFA8A296);
+        e.setTextColor(HUESO);
+        e.setTextSize(18);
+        e.setTypeface(letra(c, 500));
+        e.setBackground(caja(c, GRIS, 14));
+        e.setPadding(dp(c, 16), 0, dp(c, 16), 0);
+        e.setSingleLine();
+        return e;
     }
 
     /** Se hunde un poco bajo el dedo y vibra lo justo. */
