@@ -1,0 +1,10 @@
+<!-- Un monitor contento: el ordenador, encendido y a mano -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:pivotX="54" android:pivotY="54" android:scaleX="0.88" android:scaleY="0.88">
+        <path android:strokeColor="#FFECE7DC" android:strokeWidth="4.8" android:pathData="M32.7,40.3h31.7a7,7 0,0 1,7 7v15.1a7,7 0,0 1,-7 7h-31.7a7,7 0,0 1,-7 -7v-15.1a7,7 0,0 1,7 -7z" />
+        <path android:fillColor="#FFECE7DC" android:pathData="M44,71h9.4l0.4,3.7h5.3a2.55,2.55 0,0 1,0 5.1h-20.9a2.55,2.55 0,0 1,0 -5.1h5.4z" />
+        <path android:strokeColor="#FFECE7DC" android:strokeWidth="3.7" android:strokeLineCap="round" android:pathData="M36.6,56.6v-1.2a3.9,3.9 0,0 1,7.8 0v1.2M52.8,56.6v-1.2a3.9,3.9 0,0 1,7.8 0v1.2" />
+        <path android:fillColor="#FFFF5A36" android:pathData="M64.3,63.1m-2.3,0a2.3,2.3 0,1 1,4.6 0a2.3,2.3 0,1 1,-4.6 0" />
+        <path android:strokeColor="#FFFF5A36" android:strokeWidth="3.7" android:strokeLineCap="round" android:pathData="M72.1,29.9l-1.6,5.6M80.7,35.1l-4.9,3.6M77.4,44.3h5.5" />
+    </group>
+</vector>

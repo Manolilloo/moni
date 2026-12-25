@@ -62,6 +62,7 @@ import okhttp3.ResponseBody;
 
 public class NvHTTP {
     private String uniqueId;
+    private String deviceName = "roth";
     private PairingManager pm;
 
     private static final int DEFAULT_HTTPS_PORT = 47984;
@@ -706,12 +707,26 @@ public class NvHTTP {
 
     String executePairingCommand(String additionalArguments, boolean enableReadTimeout) throws HostHttpResponseException, IOException {
         return openHttpConnectionToString(enableReadTimeout ? httpClientLongConnectTimeout : httpClientLongConnectNoReadTimeout,
-                baseUrlHttp, "pair", "devicename=roth&updateState=1&" + additionalArguments);
+                baseUrlHttp, "pair", "devicename=" + deviceName + "&updateState=1&" + additionalArguments);
     }
 
     String executePairingChallenge() throws HostHttpResponseException, IOException {
         return openHttpConnectionToString(httpClientLongConnectTimeout, getHttpsUrl(true),
-                "pair", "devicename=roth&updateState=1&phrase=pairchallenge");
+                "pair", "devicename=" + deviceName + "&updateState=1&phrase=pairchallenge");
+    }
+
+    /**
+     * Identifica este móvil al emparejar y descarta una petición suya que siga esperando PIN:
+     * Sunshine rechaza (409) una segunda con el mismo identificador hasta que la primera caduca.
+     */
+    public void startPairingAs(String id, String name) throws IOException {
+        uniqueId = id;
+        deviceName = android.net.Uri.encode(name);
+        try {
+            executePairingCommand("phrase=cancel", true);
+        } catch (HostHttpResponseException e) {
+            // No había ninguna pendiente
+        }
     }
 
     public void unpair() throws IOException {
