@@ -37,6 +37,7 @@ public class InicioActivity extends Activity implements Conector.Pin {
     private static final String TAILSCALE = Guia.TAILSCALE;
     /** Orden pública de Tailscale para que otras apps lo enciendan sin abrir su ventana. */
     private static final String TAILSCALE_ENCENDER = "com.tailscale.ipn.CONNECT_VPN";
+    private static final String ENCENDIENDO = "Encendiendo Tailscale";
     private static final long MS_ENCENDER = 12000, MS_ENTRE_PETICIONES = 30000;
 
     private final Handler h = new Handler(Looper.getMainLooper());
@@ -48,6 +49,7 @@ public class InicioActivity extends Activity implements Conector.Pin {
     private PantallasView pantallas;
     private EditText direccion;
     private Guia guia;
+    private Apoyo apoyo;
     /** Descarta las respuestas de intentos ya abandonados. */
     private int turno;
     private boolean visible;
@@ -81,13 +83,18 @@ public class InicioActivity extends Activity implements Conector.Pin {
         cabecera.addView(nombre);
         LinearLayout linea = new LinearLayout(this);
         linea.setGravity(Gravity.CENTER_VERTICAL);
-        linea.setPadding(0, dp(10), 0, 0);
+        linea.setMinimumHeight(dp(48));
         punto = new View(this);
         linea.addView(punto, dp(9), dp(9));
         estado = texto(this, "", 16, 500, SUAVE);
         estado.setPadding(dp(9), 0, 0, 0);
-        linea.addView(estado);
-        cabecera.addView(linea);
+        linea.addView(estado, new LinearLayout.LayoutParams(0, -2, 1));
+        // Sitio para el estado más largo, para que el botón no cambie de forma con cada aviso
+        apoyo = new Apoyo(this, dp(9 + 9 + 16) + (int) estado.getPaint().measureText(ENCENDIENDO));
+        linea.addView(apoyo);
+        LinearLayout.LayoutParams pl = new LinearLayout.LayoutParams(-1, -2);
+        pl.topMargin = dp(-4);
+        cabecera.addView(linea, pl);
 
         centro = vertical();
         centro.setGravity(Gravity.CENTER);
@@ -448,7 +455,7 @@ public class InicioActivity extends Activity implements Conector.Pin {
             return false;
         }
         encendiendo = true;
-        poner(AMBAR, "Encendiendo Tailscale");
+        poner(AMBAR, ENCENDIENDO);
         esperarTailscale(mio, ahora + MS_ENCENDER);
         return true;
     }
@@ -533,6 +540,7 @@ public class InicioActivity extends Activity implements Conector.Pin {
         ocupado();
         poner(AMBAR, "Esperando tu permiso");
         pantallas.setVisibility(View.GONE);
+        apoyo.setVisibility(View.GONE);
         pin.setVisibility(View.VISIBLE);
         pin.setText(n);
         mensaje.setText("Escribe este número en tu ordenador:\n1. Abre https://localhost:47990\n2. Entra en PIN\n3. Escríbelo, pon un nombre y envíalo\n\nSolo se hace una vez.");
@@ -547,6 +555,7 @@ public class InicioActivity extends Activity implements Conector.Pin {
         nombre.setText(ajustes.nombre());
         pin.setVisibility(View.GONE);
         pantallas.setVisibility(View.VISIBLE);
+        apoyo.setVisibility(View.VISIBLE);
         mensaje.setVisibility(View.VISIBLE);
         formulario.setVisibility(View.GONE);
         tailscale.setVisibility(View.GONE);
@@ -583,6 +592,7 @@ public class InicioActivity extends Activity implements Conector.Pin {
         conectar.setVisibility(si ? View.GONE : View.VISIBLE);
         pie.setVisibility(si ? View.GONE : View.VISIBLE);
         mensaje.setVisibility(si ? View.GONE : View.VISIBLE);
+        apoyo.setVisibility(si ? View.GONE : View.VISIBLE);
         if (si) {
             tailscale.setVisibility(View.GONE);
         } else {

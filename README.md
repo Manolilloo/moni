@@ -90,6 +90,10 @@ En **Automática**, la app mide la red y elige. También puedes fijar una.
 
 Lo propio está en [`app/src/main/java/app/moni`](app/src/main/java/app/moni). El resto es Moonlight Android 12.2, con su historial completo y pequeños cambios en `Game`, `NvConnection`, `NvHTTP`, `MoonBridge` y `simplejni.c`.
 
+## Apoyar el proyecto
+
+Moni es un proyecto personal. Si te ahorra algún paseo hasta el ordenador, puedes [invitarme a un café](https://ko-fi.com/manolilloo). También está en la app, junto al estado de tu PC: solo abre esa página en el navegador, y nada cambia si no lo usas.
+
 ## Créditos y licencia
 
 Moni existe gracias al trabajo de [Cameron Gutman y el equipo de Moonlight](https://github.com/moonlight-stream/moonlight-android) y al de [LizardByte](https://github.com/LizardByte/Sunshine) con Sunshine. Es un proyecto personal, sin relación oficial con ellos ni con Tailscale.
