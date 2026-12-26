@@ -82,6 +82,8 @@ Deja esa página abierta, porque la usarás en el paso 4.
 **Tele** abre el panel de tu móvil para enviar la pantalla. Elige tu tele y vuelve atrás: Moni se conecta otra vez y lo que veas en el móvil saldrá también en la tele.
 
 - La tele y el móvil tienen que estar en el mismo wifi y ser compatibles: con Google Cast en la mayoría de móviles y con Smart View en los Samsung.
+- Si la opción de enviar no se activa, enciende el wifi. Si sigue igual, apaga la zona wifi y el ahorro de batería.
+- En las LG, abre antes la app **Compartir pantalla** de la tele.
 - Va con algo de retraso. Sirve para ver cosas, no para jugar.
 - Para dejar de enviarla, usa el aviso del móvil o los ajustes rápidos.
 
