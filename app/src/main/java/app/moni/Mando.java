@@ -149,6 +149,8 @@ public final class Mando {
         m1 = monitor("1", 66, 41, () -> pantalla(1));
         franjaPantallas.addView(zona(m2, 46, 30, Gravity.BOTTOM), new LinearLayout.LayoutParams(-1, dp(48)));
         franjaPantallas.addView(zona(m1, 66, 41, Gravity.TOP), new LinearLayout.LayoutParams(-1, dp(56)));
+        franjaPantallas.addView(new View(juego), new LinearLayout.LayoutParams(1, dp(8)));
+        boton(franjaPantallas, R.drawable.moni_tele, "Tele", 0, this::tele).v.setContentDescription("Ver en la tele");
         franjaPantallas.addView(new View(juego), new LinearLayout.LayoutParams(1, 0, 1));
         bEntero = boton(franjaPantallas, R.drawable.moni_zoom_out_map, "Entero", 0, () -> quitarZoom(true));
         boton(franjaPantallas, R.drawable.moni_close, "Salir", 0, () -> terminar(Sesion.Fin.USUARIO, null));
@@ -594,6 +596,12 @@ public final class Mando {
             col.addView(fila, new LinearLayout.LayoutParams(-1, 0, 1));
         }
         abrirPanel(col, bTeclas, -1);
+    }
+
+    /** Si el panel tapa la imagen, la sesión se cierra y al volver se conecta sola. */
+    private void tele() {
+        Sesion.borrador = campo.getText().toString();
+        Tele.elegir(juego);
     }
 
     private void calidad() {

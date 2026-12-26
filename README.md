@@ -33,6 +33,7 @@
 | **12 atajos a mano** | Copiar, pegar, deshacer, menú Inicio, cambiar de ventana, Administrador de tareas y más. |
 | **Ampliar con dos dedos** | Acércate a lo que quieras leer. **Entero** vuelve a la vista completa. |
 | **Olvidarte de la red** | La calidad baja sola si la conexión empeora, y la app se reconecta si se corta. |
+| **Pasarlo a la tele** | Un botón abre el panel del móvil para enviar la pantalla a tu televisión. |
 | **Estar al día** | Busca versiones nuevas una vez al día, las descarga por wifi y se actualiza cuando no la usas. [Cómo activarlo](docs/GUIA.md#actualizar-moni). |
 
 ## Cómo funciona

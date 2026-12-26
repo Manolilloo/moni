@@ -74,7 +74,16 @@ Deja esa página abierta, porque la usarás en el paso 4.
 | Ver algo más grande | Separo dos dedos |
 | Usar el móvil como panel táctil | Toco **Tocar** |
 | Que vaya más fluido | Bajo la **Calidad** |
+| Verlo en la tele | Toco **Tele**, elijo la mía y vuelvo atrás |
 | Terminar | Toco **Salir** |
+
+## Verlo en la tele
+
+**Tele** abre el panel de tu móvil para enviar la pantalla. Elige tu tele y vuelve atrás: Moni se conecta otra vez y lo que veas en el móvil saldrá también en la tele.
+
+- La tele y el móvil tienen que estar en el mismo wifi y ser compatibles: con Google Cast en la mayoría de móviles y con Smart View en los Samsung.
+- Va con algo de retraso. Sirve para ver cosas, no para jugar.
+- Para dejar de enviarla, usa el aviso del móvil o los ajustes rápidos.
 
 ## Actualizar Moni
 
