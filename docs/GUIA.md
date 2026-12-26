@@ -76,6 +76,19 @@ Deja esa página abierta, porque la usarás en el paso 4.
 | Que vaya más fluido | Bajo la **Calidad** |
 | Terminar | Toco **Salir** |
 
+## Actualizar Moni
+
+Desde la versión 1.2, Moni se actualiza sola. Solo necesita tu permiso una vez:
+
+1. Cuando haya una versión nueva, verás **Actualizar a Moni…** encima de **Conectar**. Tócalo.
+2. Elige **Permitir** en la pantalla que se abre y vuelve atrás.
+
+A partir de ahí busca versiones nuevas una vez al día, las descarga por wifi y las instala cuando no la estás usando. Si prefieres dejarlo listo ya, el permiso está en los ajustes de Android, dentro de la app Moni, en **Instalar aplicaciones desconocidas**.
+
+- **Google Play Protect** puede pedirte que analices la app. Pasa porque no está en Play Store: elige **Analizar app**.
+- **En Android 11** hay que confirmar cada actualización.
+- Para buscar versiones, Moni solo pregunta a GitHub cuál es la última.
+
 ## Si algo falla
 
 | Qué pasa | Qué hacer |

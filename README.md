@@ -33,6 +33,7 @@
 | **12 atajos a mano** | Copiar, pegar, deshacer, menú Inicio, cambiar de ventana, Administrador de tareas y más. |
 | **Ampliar con dos dedos** | Acércate a lo que quieras leer. **Entero** vuelve a la vista completa. |
 | **Olvidarte de la red** | La calidad baja sola si la conexión empeora, y la app se reconecta si se corta. |
+| **Estar al día** | Busca versiones nuevas una vez al día, las descarga por wifi y se actualiza cuando no la usas. [Cómo activarlo](docs/GUIA.md#actualizar-moni). |
 
 ## Cómo funciona
 
@@ -63,7 +64,7 @@ cd moni
 ./gradlew assembleNonRootRelease
 ```
 
-El APK queda en `app/build/outputs/apk/nonRoot/release/`. Se firma con la clave de pruebas de tu equipo, pensada para uso personal.
+El APK queda en `app/build/outputs/apk/nonRoot/release/`. Se firma con la clave de pruebas de tu equipo, pensada para uso personal, y no se actualiza sola.
 
 Si quieres que la dirección venga ya puesta, añade `moni.pc=tu-direccion` a `local.properties`. Ese archivo no se sube a git.
 

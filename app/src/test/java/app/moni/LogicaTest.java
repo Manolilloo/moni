@@ -1,6 +1,7 @@
 package app.moni;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
@@ -34,6 +35,18 @@ public class LogicaTest {
         assertEquals(Calidad.MINIMA, Calidad.automatica(true, 80, 1));
         assertEquals(Calidad.MINIMA, Calidad.automatica(true, 80, 9));
         assertEquals(Calidad.MEDIA, Calidad.automatica(false, 3, 1));
+    }
+
+    @Test
+    public void soloSeActualizaHaciaDelante() {
+        assertTrue(Actualizar.masNueva("1.2", "1.1.1"));
+        assertTrue(Actualizar.masNueva("1.10", "1.9"));
+        assertTrue(Actualizar.masNueva("1.2.1", "1.2"));
+        assertFalse(Actualizar.masNueva("1.2", "1.2"));
+        assertFalse(Actualizar.masNueva("1.2.0", "1.2"));
+        assertFalse(Actualizar.masNueva("1.1.1", "1.2"));
+        assertFalse(Actualizar.masNueva("12.2-beta", "1.2"));
+        assertFalse(Actualizar.masNueva("../otra", "1.2"));
     }
 
     @Test

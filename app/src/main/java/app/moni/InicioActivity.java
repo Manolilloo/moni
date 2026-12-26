@@ -7,10 +7,12 @@ import android.content.pm.ActivityInfo;
 import android.content.res.Configuration;
 import android.net.ConnectivityManager;
 import android.net.Network;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
+import android.provider.Settings;
 import android.text.InputType;
 import android.view.Gravity;
 import android.view.View;
@@ -24,8 +26,11 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.limelight.nvstream.http.ComputerDetails;
+
+import java.io.IOException;
 
 import static app.moni.Estilo.*;
 
@@ -44,7 +49,7 @@ public class InicioActivity extends Activity implements Conector.Pin {
     private Ajustes ajustes;
     private FrameLayout todo;
     private LinearLayout columna, cabecera, centro, acciones, pie, formulario;
-    private TextView nombre, estado, mensaje, pin, conectar, cancelar, tailscale, calidad, cambiar;
+    private TextView nombre, estado, mensaje, pin, conectar, cancelar, tailscale, calidad, cambiar, actualizar;
     private View punto, velo, hoja;
     private PantallasView pantallas;
     private EditText direccion;
@@ -135,6 +140,8 @@ public class InicioActivity extends Activity implements Conector.Pin {
         formulario.addView(enlace("¿Dónde la encuentro?", Gravity.CENTER, () -> verGuia(2)), new LinearLayout.LayoutParams(-1, dp(48)));
         acciones.addView(formulario);
 
+        actualizar = enlace("", Gravity.CENTER, this::pedirActualizar);
+        acciones.addView(actualizar, new LinearLayout.LayoutParams(-1, dp(48)));
         conectar = grande("Conectar", true, this::deCero);
         tailscale = grande("Abrir Tailscale", false, () -> {
             Intent i = getPackageManager().getLaunchIntentForPackage(TAILSCALE);
@@ -324,6 +331,8 @@ public class InicioActivity extends Activity implements Conector.Pin {
         super.onStart();
         esperandoRed = false;
         getSystemService(ConnectivityManager.class).registerDefaultNetworkCallback(avisoRed);
+        Actualizar.aviso = this::parado;
+        Actualizar.programar(this);
     }
 
     @Override
@@ -355,6 +364,14 @@ public class InicioActivity extends Activity implements Conector.Pin {
             guia.refrescar();
             return;
         }
+        if (Actualizar.pedida(this)) {
+            // Vuelve de dar el permiso para instalar
+            Actualizar.pedida(this, false);
+            if (Actualizar.permitido(this)) {
+                actualizar();
+                return;
+            }
+        }
         // Si solo es una reconexión, no girar el móvil a medio camino
         setRequestedOrientation(fin == Sesion.Fin.RECONECTAR || fin == Sesion.Fin.CORTE
                 ? ActivityInfo.SCREEN_ORIENTATION_USER_LANDSCAPE : ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
@@ -382,6 +399,8 @@ public class InicioActivity extends Activity implements Conector.Pin {
     @Override
     protected void onStop() {
         super.onStop();
+        Actualizar.aviso = null;
+        Actualizar.dejada = SystemClock.elapsedRealtime();
         getSystemService(ConnectivityManager.class).unregisterNetworkCallback(avisoRed);
         if (!emparejando) {
             turno++;
@@ -473,6 +492,73 @@ public class InicioActivity extends Activity implements Conector.Pin {
             poner(AMBAR, "Conectando");
             buscar(mio);
         }, 250);
+    }
+
+    // --- Versión nueva ---
+
+    private void pintarActualizar() {
+        String v = Actualizar.nueva(this);
+        actualizar.setText("Actualizar a Moni " + v);
+        actualizar.setVisibility(v != null && conectar.getVisibility() == View.VISIBLE ? View.VISIBLE : View.GONE);
+    }
+
+    private void pedirActualizar() {
+        if (Actualizar.permitido(this)) {
+            actualizar();
+            return;
+        }
+        Actualizar.pedida(this, true);
+        try {
+            startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName())));
+            Toast.makeText(this, "Activa el permiso y vuelve atrás. Solo hace falta una vez.", Toast.LENGTH_LONG).show();
+        } catch (ActivityNotFoundException e) {
+            Actualizar.pedida(this, false);
+            parado("Da permiso a Moni para instalar apps en los ajustes de Android.");
+        }
+    }
+
+    private void actualizar() {
+        h.removeCallbacksAndMessages(null);
+        int mio = ++turno;
+        ocupado();
+        poner(AMBAR, "Descargando");
+        new Thread(() -> {
+            try {
+                Actualizar.descargar(this, n -> runOnUiThread(() -> {
+                    if (mio == turno) {
+                        estado.setText("Descargando, " + n + " %");
+                    }
+                }));
+                runOnUiThread(() -> {
+                    if (mio == turno) {
+                        cancelar.setVisibility(View.GONE);
+                        estado.setText("Instalando");
+                        mensaje.setText("Moni se va a cerrar para actualizarse.\nÁbrela otra vez en unos segundos.");
+                        h.postDelayed(() -> instalar(mio), 1500);
+                    }
+                });
+            } catch (IOException e) {
+                falloActualizar(mio, "No se ha podido descargar. Prueba otra vez en un rato.");
+            }
+        }, "actualizar").start();
+    }
+
+    private void instalar(int mio) {
+        new Thread(() -> {
+            try {
+                Actualizar.instalar(this, false);
+            } catch (IOException | RuntimeException e) {
+                falloActualizar(mio, "No se ha podido actualizar Moni. Puedes seguir usándola.");
+            }
+        }, "actualizar").start();
+    }
+
+    private void falloActualizar(int mio, String s) {
+        runOnUiThread(() -> {
+            if (mio == turno) {
+                parado(s);
+            }
+        });
     }
 
     private boolean hayTailscale() {
@@ -568,6 +654,7 @@ public class InicioActivity extends Activity implements Conector.Pin {
         pantallas.conectando(true);
         conectar.setVisibility(View.GONE);
         pie.setVisibility(View.GONE);
+        actualizar.setVisibility(View.GONE);
         cancelar.setVisibility(View.VISIBLE);
     }
 
@@ -584,6 +671,8 @@ public class InicioActivity extends Activity implements Conector.Pin {
         poner(LINEA, "Buscando tu PC");
         boolean falta = error != null && !Conector.hayVpn(this) && hayTailscale();
         tailscale.setVisibility(falta ? View.VISIBLE : View.GONE);
+        pintarActualizar();
+        Actualizar.revisar(this, () -> runOnUiThread(this::pintarActualizar));
         vigilar(turno);
     }
 
@@ -593,6 +682,7 @@ public class InicioActivity extends Activity implements Conector.Pin {
         pie.setVisibility(si ? View.GONE : View.VISIBLE);
         mensaje.setVisibility(si ? View.GONE : View.VISIBLE);
         apoyo.setVisibility(si ? View.GONE : View.VISIBLE);
+        pintarActualizar();
         if (si) {
             tailscale.setVisibility(View.GONE);
         } else {
