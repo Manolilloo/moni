@@ -23,8 +23,8 @@ android {
         minSdk 30
         targetSdk 36
 
-        versionName "1.1"
-        versionCode = 3
+        versionName "1.1.1"
+        versionCode = 4
         buildConfigField 'String', 'MONI_PC', "\"${paraCompartir ? '' : local.getProperty('moni.pc', '')}\""
 
         // Móviles (arm64) y emulador (x86_64)
